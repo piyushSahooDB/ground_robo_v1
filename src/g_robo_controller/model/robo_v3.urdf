@@ -1,0 +1,293 @@
+
+<!--
+
+    SO I HAVEN'T FIGURED OUT HOW TO MAKE THE PATHS DYNAMIC FOR THE MESH FILES USING JUST URDF. PLEASE CHANGE THEM BEFORE USING
+    THE LAUNCH FILE.
+    
+
+-->
+
+
+
+
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="robo_v3">
+    <link name="base_link">
+        <inertial>
+            <origin xyz="-0.03786630882503832 0.00026552679013674865 0.036447354820135364" rpy="0.0 0.0 0.0" />
+            <mass value="3.920793511315861" />
+            <inertia ixx="0.008945515986870857" iyy="0.012751402955570696" izz="0.02004050584334126" ixy="-8.398848871070622e-05" iyz="-4.102890130038616e-07" ixz="0.00026747208333872865" />
+        </inertial>
+
+
+        <visual name="base_link_visual">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="file:///home/piyush/ground_robo_ws/src/g_robo_controller/meshes/base_link_2.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="base_color" >
+                <color rgba="0 0.588 1 1"/>
+            </material>
+        </visual>
+
+
+        <collision name="base_link_collision">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="file:///home/piyush/ground_robo_ws/src/g_robo_controller/meshes/base_link_2.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </collision>
+
+        
+    </link>
+<!---
+    <link name="camera_link">
+        <visual name="camera_link_visual">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+
+            <geometry>
+                <cylinder length="0.6" radius="0.2"/>
+            </geometry>
+
+            <material name="base_color" >
+                <color rgba="0 0.588 1 1"/>
+            </material>
+        </visual>
+
+
+        <collision name="base_link_collision">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <cylinder length="0.6" radius="0.2"/>
+            </geometry>
+        </collision>
+    </link>
+    -->
+    <!-- IMU Sensor Tag + Plugin Test 1
+    <gazebo reference="base_link">
+
+        <plugin
+            name="ignition::gazebo::systems::Imu"
+            filename="ignition-gazebo-imu-system">
+        </plugin>
+
+        <sensor name="imu_sensor" type="imu">
+          <always_on>true</always_on>
+          <update_rate>100</update_rate>
+          <visualize>true</visualize>
+          <topic>imu</topic>
+        </sensor>
+
+    </gazebo>
+-->
+    
+
+
+    <!-- RIGHT WHEEL -->
+    <link name="right_wheel">
+        <inertial>
+            <origin xyz="-1.2740500920926935e-09 2.0116570187411754e-10 0.013000000000000008" rpy="0.0 -0.0 0.0" />
+            <mass value="0.6746696437442418" />
+            <inertia ixx="0.00021684444780309484" iyy="0.00021684444780243305" izz="0.0003576761157436763" ixy="-2.168404344971009e-19" iyz="1.3010426069826053e-18" ixz="1.734723475976807e-18" />
+        </inertial>
+
+
+        <visual name="right_wheel_visual">
+            <origin xyz="0.0855 -0.0325 -0.0834" rpy="-1.5707963267948966 -0.0 0.0" />
+            <geometry>
+                <mesh filename="file:///home/piyush/ground_robo_ws/src/g_robo_controller/meshes/right_wheel_2.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+
+            <material name="wheel_color" >
+                <color rgba="0.203 0.203 0.203 1"/>
+            </material>
+        </visual>
+
+
+        <collision name="right_wheel_collision">
+            <origin xyz="0.0855 -0.0325 -0.0834" rpy="-1.5707963267948966 -0.0 0.0" />
+            <geometry>
+                <mesh filename="file:///home/piyush/ground_robo_ws/src/g_robo_controller/meshes/right_wheel_2.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- LEFT WHEEL -->
+    <link name="left_wheel">
+        <inertial>
+            <origin xyz="-1.2740500920926935e-09 -2.0116570187411754e-10 0.013000000000000008" rpy="0.0 -0.0 0.0" />
+            <mass value="0.6746696437442418" />
+            <inertia ixx="0.00021684444780309484" iyy="0.00021684444780243305" izz="0.0003576761157436763" ixy="2.168404344971009e-19" iyz="-1.3010426069826053e-18" ixz="-8.673617379884035e-19" />
+        </inertial>
+
+
+        <visual name="left_wheel_visual">
+            <origin xyz="0.0855 0.0325 -0.0834" rpy="1.5707963267948966 -0.0 0.0" />
+            <geometry>
+                <mesh filename="file:///home/piyush/ground_robo_ws/src/g_robo_controller/meshes/left_wheel_2.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="wheel_color" >
+                <color rgba="0.203 0.203 0.203 1"/>
+            </material>
+        </visual>
+
+
+        <collision name="left_wheel_collision">
+            <origin xyz="0.0855 0.0325 -0.0834" rpy="1.5707963267948966 -0.0 0.0" />
+            <geometry>
+                <mesh filename="file:///home/piyush/ground_robo_ws/src/g_robo_controller/meshes/left_wheel_2.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </collision>
+    </link>
+
+
+    <joint name="left_wheel_joint" type="continuous">
+        <origin xyz="-0.0855 0.0834 0.0325" rpy="-1.5707963267948966 -0.0 0.0" />
+        <parent link="base_link" />
+        <child link="left_wheel" />
+        <axis xyz="0.0 0.0 1.0" />
+    </joint>
+    <joint name="right_wheel_joint" type="continuous">
+        <origin xyz="-0.0855 -0.0834 0.0325" rpy="1.5707963267948966 -0.0 0.0" />
+        <parent link="base_link" />
+        <child link="right_wheel" />
+        <axis xyz="0.0 0.0 -1.0" />
+    </joint>
+
+    <!--
+     <joint name="camera_joint" type="fixed">
+            <origin xyz="0.03786630882503832 0.00026552679013674865 0.036447354820135364" rpy="0.0 0.0 0.0" />
+            <parent link="base_link" />
+            <child link="base_link" />
+        </joint>
+    -->
+
+       
+
+   
+
+<!--Diff Drive Plugin-->
+    <gazebo>
+        <plugin
+            filename="libignition-gazebo-diff-drive-system.so"
+            name="ignition::gazebo::systems::DiffDrive">
+    
+            <left_joint>left_wheel_joint</left_joint>
+            <right_joint>right_wheel_joint</right_joint>
+            <wheel_separation>0.125</wheel_separation>
+            <wheel_radius>0.065</wheel_radius>
+            <topic>/model/robo_v2/cmd_vel</topic>
+        </plugin>
+    </gazebo>
+
+    
+<!-- Imu Plugin without the plugin  
+    <gazebo reference="base_link">
+            <sensor name="imu_sensor" type="imu">
+                <always_on>true</always_on>
+                <update_rate>200</update_rate>
+                <visualize>true</visualize>
+                <topic>imu</topic>
+            </sensor>
+    </gazebo>
+    -->
+
+
+    
+
+<!-- official tutorial file_name : "libignition-gazebo-imu-system.so"-->
+    
+    <!---
+    <gazebo reference="base_link">
+        <plugin
+            filename="ignition-gazebo-imu-system"
+            name="ignition::gazebo::systems::DiffDrive"/>
+        <sensor name="imu_sensor" type="imu">
+                <always_on>true</always_on>
+                <update_rate>200</update_rate>
+                <visualize>true</visualize>
+                <topic>imu</topic>
+            </sensor>
+            
+        
+    </gazebo>
+    -->
+<!--Sensor Messages plugin-->
+    <gazebo>
+        <plugin
+            filename="ignition-gazebo-sensors-system"
+            name="gz::sim::systems::Sensors">
+                
+                <render_engine>ogre2</render_engine>
+                <min_depth>0.1</min_depth>
+                <max_depth>100.0</max_depth>
+                
+        </plugin>
+    </gazebo>
+<!---->
+    <!-- IMU Plugin-->
+    <gazebo>
+        <plugin
+            name="ignition::gazebo::systems::Imu"
+            filename="ignition-gazebo-imu-system">
+                <topic>imu</topic>
+        </plugin>
+    </gazebo>
+
+    <gazebo reference="base_link">
+        
+      
+
+        <sensor name="imu_sensor" type="imu">
+            <always_on>true</always_on>
+            <update_rate>200</update_rate>
+            <visualize>true</visualize>
+            <topic>imu</topic>
+        </sensor>
+        
+    </gazebo>
+
+    <!-- Camera -->
+    <!--
+    <gazebo reference="base_link">
+        <sensor name="camera" type="camera">
+            <pose>0 0 0.25 0 0.7 1.5707</pose>
+            <visualize>true</visualize>
+            <update_rate>5</update_rate>
+        </sensor>
+        <camera>
+            <horizontal_fov>1</horizontal_fov>
+            <image>
+                <format>R8G8B8</format>
+                <width>640</width>
+                <height>480</height>
+            </image>
+            <clip>
+                <near>0.05</near>
+                <far>1</far>
+            </clip>
+        </camera>
+        <plugin name="camera_controller"
+                file_name="libgazebo_ros_camera.so"
+        >
+        </plugin>
+    </gazebo>
+-->
+    <!--
+    
+    Proves sensor tag only required for it to spawn.
+
+    <gazebo reference="base_link">
+        <plugin
+            filename=""
+            name="ignition::gazebo::systems::DiffDrive">
+            <sensor name="imu_sensor" type="imu">
+                <always_on>true</always_on>
+                <update_rate>200</update_rate>
+                <visualize>true</visualize>
+                <topic>imu</topic>
+            </sensor>
+    </gazebo>
+    -->
+
+</robot>
